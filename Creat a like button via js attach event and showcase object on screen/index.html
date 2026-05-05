@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Like Button Demo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #f0f0f0;
+      margin: 0;
+    }
+
+    .post {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      width: 320px;
+      text-align: center;
+    }
+
+    .like-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 15px;
+    }
+
+    .like-button {
+      background: none;
+      border: none;
+      font-size: 42px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .like-button:active {
+      transform: scale(1.4);
+    }
+
+    .liked {
+      color: #ff3040;
+      animation: pop 0.3s;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.6); }
+      100% { transform: scale(1); }
+    }
+
+    .like-count {
+      font-size: 24px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .liked-object {
+      margin-top: 20px;
+      font-size: 60px;
+      transition: all 0.4s;
+      display: none;
+    }
+
+    .show {
+      display: block;
+      animation: floatUp 1s ease-in-out;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(30px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="post">
+    <h2>Amazing Post ✨</h2>
+    <p>Click the heart to like it!</p>
+
+    <div class="like-container">
+      <button id="likeBtn" class="like-button">♡</button>
+      <span id="count" class="like-count">0</span>
+    </div>
+
+    <!-- Showcase object that appears when liked -->
+    <div id="showcase" class="liked-object">❤️</div>
+  </div>
+
+  <script>
+    // Get elements
+    const likeBtn = document.getElementById('likeBtn');
+    const countEl = document.getElementById('count');
+    const showcase = document.getElementById('showcase');
+
+    let likeCount = 0;
+    let isLiked = false;
+
+    // Attach click event
+    likeBtn.addEventListener('click', () => {
+      isLiked = !isLiked;
+
+      if (isLiked) {
+        likeBtn.textContent = '♥';
+        likeBtn.classList.add('liked');
+        likeCount++;
+        
+        // Showcase object on screen
+        showcase.textContent = '🎉❤️';
+        showcase.classList.add('show');
+      } else {
+        likeBtn.textContent = '♡';
+        likeBtn.classList.remove('liked');
+        likeCount = Math.max(0, likeCount - 1);
+        
+        showcase.classList.remove('show');
+      }
+
+      countEl.textContent = likeCount;
+    });
+
+    // Bonus: Double-click on post also likes
+    document.querySelector('.post').addEventListener('dblclick', () => {
+      if (!isLiked) {
+        likeBtn.click();
+      }
+    });
+  </script>
+
+</body>
+</html>
